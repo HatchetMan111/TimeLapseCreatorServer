@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # =============================================================================
 #  ⏱️ Timelapse Creator – One-Click-Installer (Proxmox VE)
-#  https://github.com/HatchetMan111/TimelapseCreator-Proxmox
+#  https://github.com/HatchetMan111/TimeLapseCreatorServer
 #
 #  Erstellt einen unprivilegierten LXC-Container und installiert darin
 #  Timelapse Creator (https://github.com/ryang3d/Timelapse-Creator, MIT):
@@ -24,7 +24,7 @@
 #  Software-Decoding + libx264. Abschalten: --no-cpu-patch.
 #
 #  Installation (auf dem Proxmox-Host als root):
-#    bash -c "$(wget -qLO - https://raw.githubusercontent.com/HatchetMan111/TimelapseCreator-Proxmox/main/install/timelapse-creator.sh)"
+#    bash -c "$(wget -qLO - https://raw.githubusercontent.com/HatchetMan111/TimeLapseCreatorServer/main/install/timelapse-creator.sh)"
 #
 #  Mit Optionen (direkt hinter dem schließenden Anführungszeichen):
 #    ... " --id 215 --memory 4096 --port 3011 --api-port 3001
@@ -72,7 +72,7 @@ ASSUME_YES=false
 TMP_DIR=""
 LOG_FILE="/tmp/${APP_NAME}-installer-$(date +%Y%m%d-%H%M%S).log"
 # shellcheck disable=SC2016  # Absicht: Literal, das zum Ausgeben gedacht ist
-ONE_LINER='bash -c "$(wget -qLO - https://raw.githubusercontent.com/HatchetMan111/TimelapseCreator-Proxmox/main/install/timelapse-creator.sh)"'
+ONE_LINER='bash -c "$(wget -qLO - https://raw.githubusercontent.com/HatchetMan111/TimeLapseCreatorServer/main/install/timelapse-creator.sh)"'
 
 # ── Farben & Logging ───────────────────────────────────────────────────────
 RED='\033[0;31m'; GREEN='\033[0;32m'; YELLOW='\033[1;33m'
@@ -330,7 +330,7 @@ print_help() {
     cat <<'EOF'
 ⏱️  Timelapse Creator – Proxmox-Installer (ryang3d/Timelapse-Creator)
 
-Installation:   bash -c "$(wget -qLO - https://raw.githubusercontent.com/HatchetMan111/TimelapseCreator-Proxmox/main/install/timelapse-creator.sh)"
+Installation:   bash -c "$(wget -qLO - https://raw.githubusercontent.com/HatchetMan111/TimeLapseCreatorServer/main/install/timelapse-creator.sh)"
 
 Optionen (hinter dem schließenden Anführungszeichen anhängen, z. B. ... " --id 215):
   --id ID            Container-ID (Default: nächste freie ab 200)

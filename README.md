@@ -12,7 +12,7 @@ Verwaltung, Speicher-Statistiken und Ausgabe als MP4 oder GIF.
 ## Installation (Einzeiler, auf dem Proxmox-Host als root)
 
 ```bash
-bash -c "$(wget -qLO - https://raw.githubusercontent.com/HatchetMan111/TimelapseCreator-Proxmox/main/install/timelapse-creator.sh)"
+bash -c "$(wget -qLO - https://raw.githubusercontent.com/HatchetMan111/TimeLapseCreatorServer/main/install/timelapse-creator.sh)"
 ```
 
 Das Script:

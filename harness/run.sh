@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================================
-#  ⏱️  TimelapseCreator-Proxmox – Mock-Harness
+#  ⏱️  TimeLapseCreatorServer – Mock-Harness
 #  Testet install/timelapse-creator.sh End-to-End gegen gemockte Proxmox-/
 #  Docker-Umgebung:
 #   - `unshare -rm` mappt den Harness-User auf root (EUID-Prüfung des Scripts)
@@ -598,7 +598,7 @@ PATCH_PATH="$MK/opt/timelapse-creator/patches/server.js"
 PATCH_ORIG="$MK/opt/timelapse-creator/patches/server.js.orig"
 
 echo "════════════════════════════════════════════════════════════"
-echo " ⏱️  TimelapseCreator-Proxmox Harness – $(date +%H:%M:%S)"
+echo " ⏱️  TimeLapseCreatorServer Harness – $(date +%H:%M:%S)"
 echo "════════════════════════════════════════════════════════════"
 
 # ════════════════ A. Argumente & Grundlagen ════════════════
