@@ -195,6 +195,19 @@ Debian, Compose/`.env`/systemd-Unit, CPU-Patch (inkl. Fehlerfälle), Version-
 Auflösung, Update (inkl. `.env`-Erhalt, gestoppter CT, Port-Erhalt), Uninstall
 und Status.
 
-**Noch offen:** Live-Lauf auf einem echten Proxmox-Host + Reboot-Test
-(`pct reboot <CTID>` → Service/HTTP erneut prüfen) – der Installer wurde bisher
-nur im Mock-Harness verifiziert.
+**Live verifiziert (2026-12-17, Proxmox VE 9.1.1, Debian-13-LXC, amd64):**
+
+- Installation per Einzeiler von GitHub: CT erstellt, Debian-13-amd64-Template
+  arch-bewusst gewählt (arm64-Decoy im Cache ignoriert), Docker CE + Images
+  gezogen, CPU-Patch aktiv, Stack healthy, systemd enabled.
+- `--status`: Service aktiv, Compose-Services laufen, CPU-Patch aktiv,
+  Web-UI HTTP 200, API-Health HTTP 200 (auch vom Host/LAN erreichbar).
+- **Ende-zu-Ende ohne GPU:** 3 Test-JPEGs per `/api/upload-photos` hochgeladen,
+  per `/api/generate-timelapse` als MP4 gerendert (H.264, libx264 via
+  CPU-Patch) → Download HTTP 200, `ffprobe` sauber (3 Frames, 320×240).
+- `--update` über den GitHub-Einzeiler: Images geprüft, Patch neu gesetzt,
+  Verifikation grün, `.env` + Daten erhalten.
+- **Reboot-Test:** `pct reboot` → Container kommt mit `onboot=1` hoch,
+  systemd-Service aktiv, Web-UI und Health wieder HTTP 200.
+- Einschränkung: Getestet mit amd64/host `10.120.1.11`; arm64-Hosts und
+  NVIDIA-GPU-Passthrough (`--no-cpu-patch`) sind nicht live getestet.
